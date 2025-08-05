@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  button {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .filter-item {
+    @apply bg-white px-3 py-[0.35rem] rounded-full hover:text-neutral-600 peer-checked:bg-red-500 peer-checked:text-white peer-checked:hover:text-white dark:bg-slate-700/40 dark:text-white/90 dark:peer-checked:text-black dark:hover:bg-slate-700 dark:hover:text-white/80 dark:peer-checked:hover:bg-red-500 dark:peer-checked:hover:text-black;
+  }
+
+  .card {
+    @apply bg-white shadow-sm p-4 rounded-2xl grid grid-cols-[55px_1fr] gap-x-2.5 gap-y-4 sm:gap-y-6 dark:bg-slate-800/50 dark:border dark:border-white/20;
+  }
+
+  .title {
+    @apply text-slate-900 font-bold dark:text-white;
+  }
+
+  .description {
+    @apply text-sm text-neutral-700 dark:text-white/70 mt-0.5;
+  }
+
+  .card-footer {
+    @apply flex items-center justify-between col-start-1 col-end-3;
+  }
+
+  .btn-remove {
+    @apply border border-neutral-300 py-[0.32rem] px-3 text-sm rounded-full text-slate-700 font-semibold transition-colors  hover:bg-red-500 hover:text-white dark:text-white/90 dark:border-white/30 dark:hover:text-black lg:text-[0.93rem];
+  }
+
+  .toggle-container {
+    @apply bg-neutral-300 w-9.5 h-5 rounded-full p-0.5 flex items-center cursor-pointer peer-checked:justify-end peer-checked:bg-red-500 dark:bg-neutral-500/60;
+  }
+
+  .toggle-circle {
+    @apply bg-white w-4 h-4 rounded-full pointer-events-none;
+  }
+}
